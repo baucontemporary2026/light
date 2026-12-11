@@ -4,170 +4,313 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>공연 조명 구상안</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <!-- 모바일 및 PC 직접 PDF 변환을 위한 html2pdf 라이브러리 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --bg-color: #F5F5F7;
-            --card-bg: #FFFFFF;
-            --text-primary: #1D1D1F;
-            --text-secondary: #6E6E73;
-            --border-color: #C5C5CE;
-            --accent-color: #0071E3;
-            --accent-hover: #0077ED;
-            --danger-color: #FF3B30;
-            --radius-sm: 4px;
+            --bg: #F4F2EE;
+            --card: #FFFFFF;
+            --ink: #1B1830;
+            --ink-2: #57546B;
+            --ink-3: #9794A8;
+            --line: #ECE8E1;
+            --field: #F6F4F0;
+            --stage: #1B1830;
+            --amber: #F5A524;
+            --amber-soft: #FFF6E5;
+            --violet: #6D5DF5;
+            --danger: #E5484D;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            padding: 12px;
+            background: var(--bg);
+            color: var(--ink);
+            padding: 16px 12px 40px;
             display: flex;
             justify-content: center;
         }
 
         .container {
             width: 100%;
-            max-width: 820px;
+            max-width: 860px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 14px;
         }
 
-        /* 카카오톡/인앱 브라우저 안내 배너 */
+        /* ---------- 상단 무대 배너 ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 26px 22px 24px;
+            color: #FFFFFF;
+            background:
+                radial-gradient(70% 120% at 12% -20%, rgba(245, 165, 36, 0.55), transparent 60%),
+                radial-gradient(60% 110% at 92% -10%, rgba(109, 93, 245, 0.6), transparent 62%),
+                radial-gradient(50% 60% at 55% 120%, rgba(229, 72, 140, 0.28), transparent 70%),
+                var(--stage);
+        }
+
+        .hero::after {
+            /* 바닥에 깔리는 은은한 빛 */
+            content: "";
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: -40px;
+            height: 80px;
+            background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero h1 {
+            margin-top: 6px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p strong {
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .hero p {
+            margin-top: 8px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ---------- 인앱 브라우저 안내 ---------- */
         .browser-notice {
-            background: #FFF8E1;
-            border: 1px solid #FFC107;
-            border-radius: var(--radius-sm);
-            padding: 7px 12px;
             display: flex;
+            gap: 10px;
             align-items: flex-start;
-            gap: 8px;
-            font-size: 11.5px;
+            background: var(--amber-soft);
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #6B4A10;
         }
 
-        .browser-notice span.icon {
-            font-size: 14px;
-            flex-shrink: 0;
+        .browser-notice .icon {
+            font-size: 15px;
+            line-height: 1.3;
         }
 
-        .browser-notice-content {
-            line-height: 1.35;
-            color: #5D4037;
-            font-weight: 500;
-        }
-
-        .browser-notice-content strong {
-            color: #D32F2F;
+        .browser-notice strong {
             font-weight: 700;
+            color: #8A5A00;
         }
 
-        /* Card Style */
+        /* ---------- 카드 ---------- */
         .card {
-            background: var(--card-bg);
-            border: 1px solid #B0B0B8;
-            border-radius: 8px;
-            padding: 12px 14px;
+            background: var(--card);
+            border: 1px solid rgba(27, 24, 48, 0.05);
+            border-radius: 20px;
+            padding: 18px 16px;
+            box-shadow: 0 1px 2px rgba(27, 24, 48, 0.04), 0 10px 30px rgba(27, 24, 48, 0.06);
         }
 
-        .header-row {
+        .card-title {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .header-title {
-            font-size: 17px;
+            gap: 9px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
         }
 
-        /* 상단 개요 */
+        .step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--stage);
+            color: var(--amber);
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .write-tip {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: -4px 0 16px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--field);
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--ink-2);
+        }
+
+        .tip-line {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .tip-line b {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .tip-mark {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin-top: 1px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .tip-line.bad .tip-mark {
+            background: var(--danger);
+        }
+
+        .tip-line.good .tip-mark {
+            background: #2FA36B;
+        }
+
+        .card-sub {
+            font-size: 12.5px;
+            color: var(--ink-3);
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        /* ---------- 기본 정보 ---------- */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 14px 12px;
         }
 
-        @media (max-width: 640px) {
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .input-group-box {
-            background: #FFFFFF;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 7px 9px;
+        .field {
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 6px;
         }
 
-        .input-group-box label {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--accent-color);
-        }
-
-        .input-field {
-            background: #FAFAFC;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            padding: 5px 7px;
+        .field label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-size: 12.5px;
-            color: var(--text-primary);
-            outline: none;
+            font-weight: 600;
+            color: var(--ink-2);
+        }
+
+        .field label::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--amber);
+        }
+
+        /* ---------- 입력칸 ---------- */
+        .input-field {
             width: 100%;
+            background: var(--field);
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 14px;
+            line-height: 1.45;
+            color: var(--ink);
+            outline: none;
+            transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .input-field::placeholder {
+            color: var(--ink-3);
         }
 
         .input-field:focus {
             background: #FFFFFF;
-            border-color: var(--accent-color);
+            border-color: var(--violet);
+            box-shadow: 0 0 0 4px rgba(109, 93, 245, 0.14);
         }
 
         textarea.input-field {
-            resize: none;
-            min-height: 26px;
-            line-height: 1.35;
-            overflow: hidden;
             display: block;
+            resize: none;
+            min-height: 40px;
+            overflow: hidden;
         }
 
-        /* 직접 입력 래퍼 */
+        select.input-field {
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            font-weight: 600;
+            padding-right: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%2357546B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 11px center;
+        }
+
         .custom-form-wrapper {
             display: none;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+        }
+
+        .custom-form-wrapper .input-field {
+            flex: 1;
+            min-width: 0;
+            width: auto;
         }
 
         .btn-revert-select {
-            background: #E8E8ED;
-            border: none;
-            border-radius: 4px;
-            color: var(--text-secondary);
-            font-size: 10.5px;
-            padding: 4px 6px;
-            cursor: pointer;
             flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 10px;
+            background: var(--field);
+            color: var(--ink-2);
+            font-size: 14px;
+            cursor: pointer;
         }
 
-        /* Table Area */
+        .btn-revert-select:hover {
+            background: #ECE9E3;
+        }
+
+        /* ---------- 섹션 표 (PC) ---------- */
         .table-container {
             width: 100%;
-            overflow-x: auto;
         }
 
         table {
@@ -175,42 +318,58 @@
             border-collapse: separate;
             border-spacing: 0;
             table-layout: fixed;
-            min-width: 560px;
         }
 
         th {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-primary);
             text-align: left;
-            padding: 6px 5px;
-            border-bottom: 1.5px solid var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-3);
+            padding: 0 6px 10px;
+            border-bottom: 1px solid var(--line);
         }
 
         td {
-            padding: 6px 5px;
-            border-bottom: 1px solid #E0E0E5;
+            padding: 12px 6px;
+            border-bottom: 1px solid var(--line);
             vertical-align: top;
         }
 
-        tr:last-child td {
+        tbody tr:last-child td {
             border-bottom: none;
         }
 
-        /* Example Row styling */
-        tr.example-row {
-            background-color: rgba(255, 204, 0, 0.08);
+        tr.example-row td {
+            background: var(--amber-soft);
+        }
+
+        tr.example-row td:first-child {
+            border-radius: 14px 0 0 14px;
+        }
+
+        tr.example-row td:last-child {
+            border-radius: 0 14px 14px 0;
+        }
+
+        tr.example-row .input-field {
+            background: rgba(255, 255, 255, 0.75);
         }
 
         .example-badge {
             display: inline-block;
-            background-color: #FFCC00;
-            color: #1D1D1F;
-            font-size: 9.5px;
+            margin-bottom: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--amber);
+            color: var(--stage);
+            font-size: 10.5px;
             font-weight: 700;
-            padding: 1px 4px;
-            border-radius: 3px;
-            margin-bottom: 3px;
+        }
+
+        .fixed-label {
+            font-size: 11.5px;
+            color: #A0773A;
+            font-weight: 600;
         }
 
         /* 행 조작 버튼 */
@@ -218,47 +377,77 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
         }
 
         .move-btns {
             display: flex;
-            gap: 2px;
+            gap: 4px;
         }
 
         .btn-icon {
-            background: none;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 2px 4px;
-            border-radius: 3px;
+            border-radius: 50%;
+            background: var(--field);
+            color: var(--ink-2);
             font-size: 10px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
         }
 
         .btn-icon:hover {
-            background-color: #E8E8ED;
-            color: var(--text-primary);
+            background: #E9E6F7;
+            color: var(--violet);
         }
 
         .btn-icon.delete:hover {
-            background-color: rgba(255, 59, 48, 0.1);
-            color: var(--danger-color);
+            background: #FDECEC;
+            color: var(--danger);
         }
 
-        /* Buttons */
-        .btn-group {
+        /* ---------- 버튼 ---------- */
+        .btn-add {
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: 1.5px dashed #D6D1C8;
+            border-radius: 14px;
+            background: transparent;
+            color: var(--ink-2);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+
+        .btn-add:hover {
+            border-color: var(--violet);
+            color: var(--violet);
+            background: rgba(109, 93, 245, 0.04);
+        }
+
+        .export-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-top: 10px;
+            justify-content: space-between;
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 8px;
+        }
+
+        .export-hint {
+            font-size: 12.5px;
+            color: var(--ink-3);
+            line-height: 1.5;
         }
 
         .export-btns {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -266,13 +455,18 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 7px 14px;
-            font-size: 12.5px;
-            font-weight: 600;
-            border-radius: 980px;
+            gap: 6px;
+            padding: 11px 18px;
             border: none;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         .btn:disabled {
@@ -281,21 +475,240 @@
         }
 
         .btn-primary {
-            background-color: var(--accent-color);
+            background: var(--stage);
             color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(27, 24, 48, 0.22);
         }
 
         .btn-primary:hover:not(:disabled) {
-            background-color: var(--accent-hover);
+            background: #2A2645;
+        }
+
+        .btn-primary .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--amber);
+            box-shadow: 0 0 8px var(--amber);
         }
 
         .btn-secondary {
-            background-color: #E8E8ED;
-            color: var(--text-primary);
+            background: var(--field);
+            color: var(--ink);
         }
 
         .btn-secondary:hover {
-            background-color: #DDDDED;
+            background: #ECE9E3;
+        }
+
+        /* ---------- 빈 칸 표시 ---------- */
+        .input-field.is-empty {
+            background: #FFF1F1;
+            border-color: #F2A7A9;
+        }
+
+        .input-field.is-empty:focus {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.14);
+        }
+
+        /* ---------- 팝업 ---------- */
+        .modal[hidden] {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(27, 24, 48, 0.45);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            animation: fade-in 0.15s ease-out;
+        }
+
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            padding: 24px 20px 18px;
+            border-radius: 22px;
+            background: #FFFFFF;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(27, 24, 48, 0.25);
+            animation: pop-in 0.18s ease-out;
+        }
+
+        .modal-icon {
+            font-size: 30px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .modal-msg {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--ink-2);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            box-shadow: none;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .btn-danger:hover {
+            background: #D23C41;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+        }
+
+        @keyframes pop-in {
+            from { opacity: 0; transform: translateY(8px) scale(0.97); }
+        }
+
+        /* ---------- 휴대폰: 표 대신 섹션 카드 ---------- */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px 10px 32px;
+            }
+
+            .hero {
+                padding: 22px 18px 20px;
+                border-radius: 18px;
+            }
+
+            .hero h1 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 16px 14px;
+                border-radius: 18px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* iOS에서 입력칸을 누를 때 화면이 확대되지 않도록 16px */
+            .input-field {
+                font-size: 16px;
+            }
+
+            .table-container table, .table-container thead, .table-container tbody, .table-container tr, .table-container td {
+                display: block;
+                width: 100%;
+            }
+
+            .table-container thead {
+                display: none;
+            }
+
+            .table-container tbody tr {
+                position: relative;
+                padding: 14px 14px 6px;
+                margin-bottom: 12px;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                background: #FFFFFF;
+            }
+
+            .table-container tbody tr:last-child {
+                margin-bottom: 0;
+            }
+
+            .table-container td,
+            .table-container tbody tr:last-child td {
+                padding: 0 0 10px;
+                border: none;
+                background: none !important;
+                border-radius: 0 !important;
+            }
+
+            .table-container td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 5px;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--ink-3);
+            }
+
+            /* 송폼 칸은 오른쪽 위 버튼과 겹치지 않게 */
+            .table-container tbody tr td:first-child,
+            .table-container tbody tr:last-child td:first-child {
+                padding-right: 112px;
+            }
+
+            .table-container td.action-cell {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                width: auto;
+                padding: 0;
+            }
+
+            .table-container td.action-cell::before {
+                display: none;
+            }
+
+            .row-actions {
+                flex-direction: row;
+                gap: 4px;
+            }
+
+            .btn-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .table-container tr.example-row {
+                background: var(--amber-soft);
+                border-color: #F3DDB0;
+            }
+
+            .table-container tbody tr.example-row td:first-child {
+                padding-right: 60px;
+            }
+
+            .export-btns,
+            .export-btns .btn {
+                width: 100%;
+            }
+
+            .export-btns .btn {
+                flex: 1;
+            }
         }
 
         /* =========================================================
@@ -315,50 +728,52 @@
         .pdf-page {
             width: 100%;
             background: #FFFFFF;
-            color: #1D1D1F;
+            color: #1B1830;
         }
 
         .pdf-card {
-            border: 1px solid #8E8E93;
-            border-radius: 4px;
-            padding: 8px 10px;
+            border: 1px solid #DDD8CF;
+            border-radius: 8px;
+            padding: 10px 12px;
             background: #FFFFFF;
         }
 
         .pdf-card + .pdf-card {
-            margin-top: 6px;
+            margin-top: 8px;
         }
 
         .pdf-title {
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-            margin-bottom: 6px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            padding-left: 9px;
+            border-left: 4px solid #F5A524;
+            margin-bottom: 9px;
         }
 
         .pdf-info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5px;
+            gap: 6px;
         }
 
         .pdf-info {
-            border: 1px solid #6E6E73;
-            border-radius: 4px;
-            padding: 4px 6px;
+            background: #F6F4F0;
+            border-radius: 6px;
+            padding: 6px 8px;
         }
 
         .pdf-label {
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
-            color: #000000;
+            color: #6B6880;
             margin-bottom: 2px;
         }
 
         .pdf-text {
             font-size: 11px;
-            line-height: 1.4;
-            min-height: 1.4em;
+            line-height: 1.45;
+            min-height: 1.45em;
             white-space: pre-wrap;
             word-break: break-word;
             overflow-wrap: anywhere;
@@ -372,21 +787,36 @@
         }
 
         .pdf-table th {
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 700;
+            color: #1B1830;
             text-align: left;
-            padding: 5px 4px;
-            border-bottom: 1.5px solid #000000;
+            padding: 0 5px 6px;
+            border-bottom: 2px solid #1B1830;
         }
 
         .pdf-table td {
-            padding: 5px 4px;
-            border-bottom: 1px solid #E0E0E5;
+            padding: 7px 5px;
+            border-bottom: 1px solid #ECE8E1;
             vertical-align: top;
+        }
+
+        .pdf-table td:first-child .pdf-text {
+            font-weight: 700;
         }
 
         .pdf-table tr:last-child td {
             border-bottom: none;
+        }
+
+        .pdf-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            padding: 0 2px;
+            font-size: 9px;
+            line-height: 1.2;
+            color: #9794A8;
         }
 
         /* 브라우저 인쇄: 미리 나눈 페이지만 출력 */
@@ -430,81 +860,104 @@
 
 <div class="container">
 
-    <!-- 카카오톡 / 인앱 브라우저 접속 안내 배너 -->
+    <!-- 상단 무대 배너 -->
+    <header class="hero">
+        <div class="hero-eyebrow">Lighting Cue Sheet</div>
+        <h1>조명 연출 구상안</h1>
+        <p>어려운 조명 용어는 몰라도 괜찮아요. <strong>원하는 색깔</strong>과 <strong>간단한 느낌</strong>만 적어 주세요.<br>다 작성하셨다면 PDF로 저장한 후 제출해 주세요.</p>
+    </header>
+
+    <!-- 카카오톡 / 인앱 브라우저 접속 안내 -->
     <div class="browser-notice">
-        <span class="icon">⚠️</span>
-        <div class="browser-notice-content">
-            <strong>모바일(카카오톡·인앱) 브라우저 이용 시 주의사항</strong><br>
-            PDF 다운로드가 원활하지 않거나 저장 안 됨 현상이 발생할 수 있습니다.
-            그럴 경우 우측 하단/상단 메뉴 버튼을 눌러 <strong>[다른 브라우저(사파리 / 크롬)로 열기]</strong>를 진행한 뒤 다운로드해 주세요!
+        <span class="icon">💡</span>
+        <div>
+            <strong>카톡·인스타 등 앱 안에서 열었다면</strong> PDF 저장이 안 될 수 있어요.
+            메뉴에서 <strong>[다른 브라우저(사파리 / 크롬)로 열기]</strong>를 누른 뒤 다운로드해 주세요.
         </div>
     </div>
 
-    <!-- 상단 개요 카드 -->
-    <div class="card">
-        <div class="header-row">
-            <h1 class="header-title">조명 연출 구상안</h1>
-        </div>
+    <!-- 기본 정보 -->
+    <section class="card">
+        <h2 class="card-title"><span class="step">1</span>기본 정보</h2>
         <div class="info-grid">
-            <div class="input-group-box">
+            <div class="field">
                 <label for="song-title">곡명</label>
                 <input type="text" id="song-title" class="input-field" placeholder="예: 첫사랑 (First Love)">
             </div>
-            <div class="input-group-box">
+            <div class="field">
                 <label for="team-name">팀명</label>
                 <input type="text" id="team-name" class="input-field" placeholder="예: 루시드 밴드">
             </div>
-            <div class="input-group-box">
+            <div class="field">
                 <label for="costume">의상 컨셉</label>
                 <textarea id="costume" class="input-field" placeholder="예: 화이트 앤 데님 (색상 위주 작성)" oninput="resizeTextarea(this)"></textarea>
             </div>
-            <div class="input-group-box">
+            <div class="field">
                 <label for="main-concept">전체 메인 컨셉 &amp; 메인 컬러</label>
-                <textarea id="main-concept" class="input-field" placeholder="예: Deep Blue & Warm White" oninput="resizeTextarea(this)"></textarea>
+                <textarea id="main-concept" class="input-field" placeholder="예: 파란색 + 하얀색" oninput="resizeTextarea(this)"></textarea>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 하단 상세 테이블 카드 -->
-    <div class="card">
+    <!-- 섹션별 조명 -->
+    <section class="card">
+        <h2 class="card-title"><span class="step">2</span>섹션별 조명 연출<span class="card-sub">위에서부터 곡 순서대로</span></h2>
+        <div class="write-tip">
+            <div class="tip-line bad"><span class="tip-mark">✕</span><span><b>"봄 느낌", "몽환적인 분위기"</b>처럼 추상적으로 쓰면 조명 감독님이 원하는 걸 알기 어려워요.</span></div>
+            <div class="tip-line good"><span class="tip-mark">✓</span><span><b>"분홍색, 천천히 밝아짐"</b>처럼 <b>색깔</b>과 <b>움직임</b>으로 적어 주세요.</span></div>
+        </div>
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 17%;">송폼 (Song Form)</th>
-                        <th style="width: 36%;">가사 (주요 파트)</th>
-                        <th style="width: 39%;">희망하는 조명 연출</th>
-                        <th style="width: 8%; text-align: center;">관리</th>
+                        <th style="width: 18%;">송폼</th>
+                        <th style="width: 35%;">가사 (주요 파트)</th>
+                        <th style="width: 37%;">희망하는 조명 연출</th>
+                        <th style="width: 10%;"></th>
                     </tr>
                 </thead>
                 <tbody id="lighting-tbody">
                     <!-- 예시 전용 행 (인쇄/PDF에는 포함되지 않음) -->
                     <tr class="example-row" id="example-row">
                         <td>
-                            <span class="example-badge">예시 (출력 제외)</span>
+                            <span class="example-badge">예시 · 출력 안 됨</span>
                             <input type="text" class="input-field" value="Intro" oninput="saveExampleData()">
                         </td>
-                        <td>
-                            <textarea class="input-field" oninput="resizeTextarea(this); saveExampleData()">(드럼 카운트 후 기타 리프 시작/기악 곡일 시 마디 수만 적어주셔도 됩니다.)</textarea>
+                        <td data-label="가사 (주요 파트)">
+                            <textarea class="input-field" oninput="resizeTextarea(this); saveExampleData()">드럼 카운트 후 기타 리프 (8마디)</textarea>
                         </td>
-                        <td>
-                            <textarea class="input-field" oninput="resizeTextarea(this); saveExampleData()">무대는 전체 암전 상태에서 보컬 쪽으로 웜화이트 핀조명(Spot)만 은은하게 켜짐. 몽환적인 느낌 유지를 위해 백라이트 딥블루 서서히 페이드인.</textarea>
+                        <td data-label="희망하는 조명 연출">
+                            <textarea class="input-field" oninput="resizeTextarea(this); saveExampleData()">전체 파란색, 보컬에 핀조명
+드럼 들어오면 심장박동처럼 쿵쿵 깜빡임</textarea>
                         </td>
-                        <td style="text-align: center; vertical-align: middle;">
-                            <span style="font-size: 11px; color: var(--text-secondary);">고정</span>
+                        <td class="action-cell" style="text-align: center; vertical-align: middle;">
+                            <span class="fixed-label">고정</span>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
+        <button type="button" class="btn-add" onclick="addRow()">＋ 섹션 추가</button>
+    </section>
 
-        <div class="btn-group">
-            <button type="button" class="btn btn-secondary" onclick="addRow()">+ 섹션 추가</button>
-            <div class="export-btns">
-                <button type="button" class="btn btn-secondary" onclick="handleNativePrint()">인쇄 창 열기</button>
-                <button type="button" id="btn-download-pdf" class="btn btn-primary" onclick="downloadPDF()">PDF 파일 다운로드</button>
-            </div>
+    <!-- 내보내기 -->
+    <section class="card export-bar">
+        <div class="export-hint">파일 이름은 <strong>팀명_곡명_조명구상안</strong>으로 저장돼요.</div>
+        <div class="export-btns">
+            <button type="button" class="btn btn-secondary" onclick="handleNativePrint()">인쇄 창 열기</button>
+            <button type="button" id="btn-download-pdf" class="btn btn-primary" onclick="downloadPDF()"><span class="dot"></span><span class="btn-label">PDF 다운로드</span></button>
         </div>
+    </section>
+</div>
+
+<!-- 팝업 -->
+<div id="modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-icon"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-msg"></p>
+        <div class="modal-actions"></div>
     </div>
 </div>
 
@@ -512,18 +965,24 @@
 <div id="print-stage" class="print-stage" aria-hidden="true"></div>
 
 <script>
-    const songForms = ['Intro', 'Verse 1', 'Verse 2', 'Pre-Chorus', 'Chorus 1', 'Chorus 2', 'Interlude', 'Bridge', 'Outro', '직접 입력'];
+    const songForms = ['Intro', 'Verse', 'Pre-Chorus', 'Chorus', 'Interlude', 'Bridge', 'Outro', '직접 입력'];
 
     // A4 안쪽 영역(여백 6mm 제외) 크기 — PDF 여백, @page 여백과 같아야 합니다.
     const PAGE_INNER_W_MM = 198;
     const PAGE_INNER_H_MM = 285;
     const PAGE_SAFETY_PX = 12; // 반올림·글꼴 차이에 대비한 여유분
+    const PAGE_FOOTER_PX = 26; // 페이지 번호 줄 높이
+
+    // 예시 문구를 바꿀 때 이 이름도 바꾸면 모든 사용자에게 새 예시가 보입니다.
+    const EXAMPLE_KEY = 'lighting_example_data_v2';
 
     // Textarea 높이 자동 조절
     function resizeTextarea(el) {
         if (!el) return;
         el.style.height = 'auto';
-        el.style.height = (el.scrollHeight) + 'px';
+        // 테두리 두께까지 더해야 마지막 줄이 잘리지 않습니다.
+        const border = el.offsetHeight - el.clientHeight;
+        el.style.height = (el.scrollHeight + border) + 'px';
     }
 
     // 요소를 만들고 글자는 textContent로만 넣는 도우미 (HTML로 해석되지 않음)
@@ -545,7 +1004,7 @@
             memo: inputs[2].value
         };
         try {
-            localStorage.setItem('lighting_example_data', JSON.stringify(data));
+            localStorage.setItem(EXAMPLE_KEY, JSON.stringify(data));
         } catch (e) {}
     }
 
@@ -553,7 +1012,8 @@
     function loadExampleData() {
         let saved = null;
         try {
-            saved = localStorage.getItem('lighting_example_data');
+            localStorage.removeItem('lighting_example_data'); // 예전 버전 예시 정리
+            saved = localStorage.getItem(EXAMPLE_KEY);
         } catch (e) {}
         if (!saved) return;
         try {
@@ -589,13 +1049,13 @@
 
         customWrapper.style.display = 'none';
         selectEl.style.display = 'block';
-        selectEl.value = 'Verse 1';
+        selectEl.value = 'Verse';
     }
 
     // 새로운 행 생성
     // 틀(HTML)에는 사용자 입력을 전혀 넣지 않고, 값은 .value로만 채웁니다.
     // 그래서 가사에 < > " & 같은 문자가 있어도 표가 깨지지 않습니다.
-    function createRow(data = { form: 'Verse 1', lyric: '', memo: '' }) {
+    function createRow(data = { form: 'Verse', lyric: '', memo: '' }) {
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>
@@ -605,13 +1065,13 @@
                     <button type="button" class="btn-revert-select" onclick="revertToSelect(this)" title="목록에서 선택">↺</button>
                 </div>
             </td>
-            <td>
-                <textarea class="input-field" placeholder="가사 또는 파트 특징 입력" oninput="resizeTextarea(this)"></textarea>
+            <td data-label="가사 (주요 파트)">
+                <textarea class="input-field" placeholder="가사 또는 파트 특징 (기악 파트는 마디 수만 적어도 돼요)" oninput="resizeTextarea(this)"></textarea>
             </td>
-            <td>
-                <textarea class="input-field" placeholder="원하는 조명 톤, 무빙 등 연출 구상" oninput="resizeTextarea(this)"></textarea>
+            <td data-label="희망하는 조명 연출">
+                <textarea class="input-field" placeholder="원하는 색깔 + 느낌 (예: 빨강, 심장박동처럼 쿵쿵)" oninput="resizeTextarea(this)"></textarea>
             </td>
-            <td style="text-align: center;">
+            <td class="action-cell" style="text-align: center;">
                 <div class="row-actions">
                     <div class="move-btns">
                         <button type="button" class="btn-icon" onclick="moveRow(this, -1)" title="위로 이동">▲</button>
@@ -674,8 +1134,21 @@
         }
     }
 
-    function deleteRow(btn) {
-        btn.closest('tr').remove();
+    async function deleteRow(btn) {
+        const tr = btn.closest('tr');
+        const hasContent = [...tr.querySelectorAll('textarea, .form-custom-input')].some(f => f.value.trim());
+        if (hasContent) {
+            const ok = await showModal({
+                icon: '🗑️',
+                title: '이 섹션을 삭제할까요?',
+                message: '적어 둔 내용은 되돌릴 수 없어요.',
+                confirmText: '삭제',
+                cancelText: '취소',
+                danger: true
+            });
+            if (!ok) return;
+        }
+        tr.remove();
     }
 
     /* ---------------- 출력용 데이터 수집 ---------------- */
@@ -765,7 +1238,7 @@
         stage.innerHTML = '';
 
         const pageWidthPx = stage.getBoundingClientRect().width;
-        const budget = Math.floor(pageWidthPx * PAGE_INNER_H_MM / PAGE_INNER_W_MM) - PAGE_SAFETY_PX;
+        const budget = Math.floor(pageWidthPx * PAGE_INNER_H_MM / PAGE_INNER_W_MM) - PAGE_SAFETY_PX - PAGE_FOOTER_PX;
 
         const pages = [];
         const newPage = (withHeader) => {
@@ -801,6 +1274,16 @@
         });
 
         if (table.tbody.children.length === 0) table.card.remove();
+
+        // 페이지 번호 (예: 루시드 밴드 · 첫사랑      1 / 3)
+        const [songInfo, teamInfo] = data.info;
+        const caption = [teamInfo[1], songInfo[1]].filter(Boolean).join(' · ');
+        pages.forEach((pg, i) => {
+            const footer = el('div', 'pdf-footer');
+            footer.appendChild(el('span', '', caption));
+            footer.appendChild(el('span', '', `${i + 1} / ${pages.length}`));
+            pg.appendChild(footer);
+        });
         return pages;
     }
 
@@ -817,20 +1300,123 @@
             .trim();
     }
 
-    function buildFileName() {
-        const songTitle = sanitizeFileNamePart(document.getElementById('song-title').value);
+    // 양식: 팀이름_곡명_조명구상안
+    function buildBaseName() {
         const teamName = sanitizeFileNamePart(document.getElementById('team-name').value);
-        if (!songTitle && !teamName) return '공연_조명_구상안.pdf';
-        return `${[teamName, songTitle, '조명구상안'].filter(Boolean).join('_')}.pdf`;
+        const songTitle = sanitizeFileNamePart(document.getElementById('song-title').value);
+        return [teamName, songTitle, '조명구상안'].filter(Boolean).join('_');
     }
+
+    function buildFileName() {
+        return `${buildBaseName()}.pdf`;
+    }
+
+    /* ---------------- 팝업 ---------------- */
+
+    // 확인/취소 팝업. 확인을 누르면 true, 취소·바깥 클릭·Esc면 false.
+    function showModal({ icon = '', title = '', message = '', confirmText = '확인', cancelText = '', danger = false }) {
+        return new Promise(resolve => {
+            const modal = document.getElementById('modal');
+            modal.querySelector('.modal-icon').textContent = icon;
+            modal.querySelector('.modal-title').textContent = title;
+            modal.querySelector('.modal-msg').textContent = message;
+
+            const actions = modal.querySelector('.modal-actions');
+            actions.innerHTML = '';
+
+            const close = (result) => {
+                modal.hidden = true;
+                document.removeEventListener('keydown', onKey);
+                modal.querySelector('.modal-backdrop').onclick = null;
+                resolve(result);
+            };
+            const onKey = (e) => {
+                if (e.key === 'Escape') close(false);
+                if (e.key === 'Enter') { e.preventDefault(); close(true); }
+            };
+
+            if (cancelText) {
+                const cancel = el('button', 'btn btn-secondary', cancelText);
+                cancel.type = 'button';
+                cancel.onclick = () => close(false);
+                actions.appendChild(cancel);
+            }
+            const ok = el('button', 'btn ' + (danger ? 'btn-danger' : 'btn-primary'), confirmText);
+            ok.type = 'button';
+            ok.onclick = () => close(true);
+            actions.appendChild(ok);
+
+            modal.querySelector('.modal-backdrop').onclick = () => close(false);
+            document.addEventListener('keydown', onKey);
+            modal.hidden = false;
+            ok.focus({ preventScroll: true });
+        });
+    }
+
+    /* ---------------- 빈 칸 확인 ---------------- */
+
+    function findEmptyFields() {
+        const empty = [];
+        ['song-title', 'team-name', 'costume', 'main-concept'].forEach(id => {
+            const f = document.getElementById(id);
+            if (!f.value.trim()) empty.push(f);
+        });
+        document.querySelectorAll('#lighting-tbody tr:not(.example-row)').forEach(tr => {
+            const select = tr.querySelector('.form-select');
+            const custom = tr.querySelector('.form-custom-input');
+            if (select && select.style.display === 'none' && custom && !custom.value.trim()) empty.push(custom);
+            tr.querySelectorAll('textarea').forEach(ta => {
+                if (!ta.value.trim()) empty.push(ta);
+            });
+        });
+        return empty;
+    }
+
+    async function validateBeforeExport() {
+        document.querySelectorAll('.is-empty').forEach(f => f.classList.remove('is-empty'));
+
+        const rowCount = document.querySelectorAll('#lighting-tbody tr:not(.example-row)').length;
+        if (rowCount === 0) {
+            await showModal({
+                icon: '🎵',
+                title: '섹션이 하나도 없어요',
+                message: '[＋ 섹션 추가]를 눌러 곡의 구간별 조명을 적어 주세요.'
+            });
+            return false;
+        }
+
+        const empty = findEmptyFields();
+        if (empty.length === 0) return true;
+
+        empty.forEach(f => f.classList.add('is-empty'));
+        await showModal({
+            icon: '✏️',
+            title: `비어 있는 칸이 ${empty.length}개 있어요`,
+            message: '빨간색으로 표시된 칸을 모두 작성한 뒤 다시 저장해 주세요.'
+        });
+        empty[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => empty[0].focus({ preventScroll: true }), 350);
+        return false;
+    }
+
+    // 빈 칸 표시는 내용을 적으면 바로 사라집니다.
+    document.addEventListener('input', (e) => {
+        const f = e.target;
+        if (f.classList && f.classList.contains('is-empty') && f.value.trim()) {
+            f.classList.remove('is-empty');
+        }
+    });
 
     /* ---------------- PDF 다운로드 ---------------- */
 
     async function downloadPDF() {
+        if (!(await validateBeforeExport())) return;
+
         const btn = document.getElementById('btn-download-pdf');
-        const originalText = btn.textContent;
+        const label = btn.querySelector('.btn-label');
+        const originalText = label.textContent;
         btn.disabled = true;
-        btn.textContent = 'PDF 생성 중...';
+        label.textContent = 'PDF 만드는 중...';
 
         const scrollX = window.scrollX;
         const scrollY = window.scrollY;
@@ -873,23 +1459,34 @@
         } finally {
             window.scrollTo(scrollX, scrollY);
             btn.disabled = false;
-            btn.textContent = originalText;
+            label.textContent = originalText;
         }
     }
 
     /* ---------------- 브라우저 인쇄 ---------------- */
 
+    // 'PDF로 저장' 시 브라우저는 페이지 제목을 파일 이름으로 쓰므로,
+    // 인쇄하는 동안만 제목을 양식대로 바꿔 둡니다.
+    const ORIGINAL_TITLE = document.title;
+
     function preparePrint() {
         buildPages(collectData());
+        document.title = buildBaseName();
     }
 
-    function handleNativePrint() {
+    function restoreTitle() {
+        document.title = ORIGINAL_TITLE;
+    }
+
+    async function handleNativePrint() {
+        if (!(await validateBeforeExport())) return;
         preparePrint();
         window.print();
     }
 
-    // Ctrl+P / 브라우저 메뉴로 인쇄할 때도 페이지를 새로 만듭니다.
+    // Ctrl+P / 브라우저 메뉴로 인쇄할 때도 페이지와 제목을 새로 맞춥니다.
     window.addEventListener('beforeprint', preparePrint);
+    window.addEventListener('afterprint', restoreTitle);
 
     window.onload = () => {
         loadExampleData();
